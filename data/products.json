@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "Моти", "country": "Япония", "price": 250,
+   "image": "images/mochi.jpg"},
+  {"id": 2, "name": "Пахлава", "country": "Турция", "price": 400,
+   "image": "images/baklava.jpg"}
+]
