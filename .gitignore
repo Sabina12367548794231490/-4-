@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .env
 data/carts.json
-.idea/
+.idea/data/users.json
+data/orders.json
