@@ -34,3 +34,29 @@ def save_cart(user_id, cart):
     carts = _read("carts.json", {})
     carts[str(user_id)] = cart
     _write("carts.json", carts)
+
+
+def load_user(telegram_id):
+    """Пользователь по Telegram ID или None."""
+    return _read("users.json", {}).get(str(telegram_id))
+
+
+def load_users():
+    """Все пользователи."""
+    return list(_read("users.json", {}).values())
+
+
+def save_user(user):
+    """Сохраняет пользователя."""
+    users = _read("users.json", {})
+    users[str(user["telegram_id"])] = user
+    _write("users.json", users)
+
+
+def save_order(order):
+    """Сохраняет заказ и возвращает его номер."""
+    orders = _read("orders.json", [])
+    number = len(orders) + 1
+    orders.append({**order, "order_id": number})
+    _write("orders.json", orders)
+    return number
